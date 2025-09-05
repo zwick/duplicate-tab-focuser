@@ -1,0 +1,32 @@
+{
+  "name": "duplicate-tab-focuser",
+  "version": "0.1.0",
+  "description": "Chrome extension that prevents duplicate tabs by focusing existing ones",
+  "author": "Bryan Zwicker",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zwick/duplicate-tab-focuser.git"
+  },
+  "homepage": "https://github.com/zwick/duplicate-tab-focuser",
+  "bugs": {
+    "url": "https://github.com/zwick/duplicate-tab-focuser/issues"
+  },
+  "keywords": [
+    "chrome-extension",
+    "browser-extension",
+    "tab-management",
+    "productivity",
+    "duplicate-tabs"
+  ],
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "scripts": {
+    "lint": "echo 'No linting configured yet'",
+    "test": "echo 'No tests configured yet'",
+    "package": "zip -r duplicate-tab-focuser.zip . -x '*.git*' 'node_modules/*' '*.zip' '.DS_Store' 'package.json' 'generate-icons.js' 'manifest-no-icons.json'"
+  },
+  "devDependencies": {},
+  "private": true
+}

@@ -1,0 +1,18 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad16" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#606060;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#404040;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <rect x="1" y="1" width="14" height="14" rx="2" fill="url(#grad16)" stroke="#303030" stroke-width="0.5"/>
+  <!-- Tab icon -->
+  <g transform="translate(3, 4)">
+    <!-- First tab -->
+    <rect x="0" y="0" width="3.5" height="2" fill="white" rx="0.5"/>
+    <rect x="0" y="2" width="10" height="6" fill="white" rx="0.5"/>
+    <!-- Second tab (overlapping) -->
+    <rect x="3" y="0" width="3.5" height="2" fill="#e0e0e0" rx="0.5"/>
+  </g>
+</svg>

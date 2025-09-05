@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 350px;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+    }
+    
+    .header {
+      text-align: center;
+      padding: 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .header h1 {
+      font-size: 18px;
+      margin: 0 0 5px 0;
+      color: #333;
+    }
+    
+    .header p {
+      font-size: 12px;
+      color: #666;
+      margin: 0;
+    }
+    
+    .content {
+      padding: 20px;
+    }
+    
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    
+    .toggle-label {
+      font-weight: 500;
+      color: #333;
+    }
+    
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 24px;
+      background: #ccc;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .toggle-switch.active {
+      background: #4CAF50;
+    }
+    
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .toggle-switch.active::after {
+      transform: translateX(26px);
+    }
+    
+    .status {
+      text-align: center;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    
+    .status.enabled {
+      background: #e8f5e8;
+      color: #2e7d32;
+    }
+    
+    .status.disabled {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .recent-actions {
+      border-top: 1px solid #e0e0e0;
+      padding-top: 15px;
+    }
+
+    .recent-actions h3 {
+      font-size: 14px;
+      margin: 0 0 10px 0;
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .clear-badge {
+      background: none;
+      border: none;
+      color: #666;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 3px;
+      transition: background 0.2s;
+    }
+
+    .clear-badge:hover {
+      background: #f0f0f0;
+    }
+
+    .action-list {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .action-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 12px;
+    }
+
+    .action-item:last-child {
+      border-bottom: none;
+    }
+
+    .action-time {
+      color: #666;
+      font-size: 11px;
+    }
+
+    .action-url {
+      margin: 2px 0;
+    }
+
+    .action-link {
+      color: #2196F3;
+      text-decoration: none;
+      word-break: break-all;
+      cursor: pointer;
+      display: inline-block;
+      padding: 2px 0;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    .action-link:hover {
+      color: #1976D2;
+      text-decoration: underline;
+      background: rgba(33, 150, 243, 0.1);
+      padding: 2px 4px;
+      margin: 0 -4px;
+    }
+
+    .no-actions {
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+      padding: 20px;
+      font-style: italic;
+    }
+    
+    .info {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e3f2fd;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #1565c0;
+      line-height: 1.4;
+    }
+    
+    .info strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Duplicate Tab Focuser</h1>
+    <p>Prevent duplicate tabs from external links</p>
+  </div>
+  
+  <div class="content">
+    <div class="toggle-container">
+      <span class="toggle-label">Enable Extension</span>
+      <div class="toggle-switch" id="toggleSwitch"></div>
+    </div>
+    
+    <div class="status" id="status">Loading...</div>
+
+    <div class="recent-actions">
+      <h3>
+        Recent Actions
+        <button class="clear-badge" id="clearBadge">Clear</button>
+      </h3>
+      <div class="action-list" id="actionList">
+        <div class="no-actions">No recent actions</div>
+      </div>
+    </div>
+    
+    <div class="info">
+      <strong>How it works:</strong>
+      When you click a link from external apps (like Slack), this extension checks if the page is already open and focuses that tab instead of creating a duplicate. You'll see a notification with an option to open a new tab anyway.
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
